@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="LieLens - AI-powered scam message detector for WhatsApp, SMS, and email">
+    <title>LieLens - AI Scam Message Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo-section">
+                <div class="logo" id="logo">
+                    <span class="logo-icon">🔍</span>
+                </div>
+                <div class="header-text">
+                    <h1 class="app-title">LieLens</h1>
+                    <p class="app-subtitle">AI Scam Message Detector</p>
+                </div>
+            </div>
+            <p class="tagline">Detect deception. Protect yourself. Stay secure.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Input Section -->
+        <section class="input-section">
+            <div class="section-header">
+                <h2>Analyze Your Message</h2>
+                <p class="section-description">Paste your suspicious WhatsApp, SMS, or email message below for instant AI analysis</p>
+            </div>
+
+            <form class="analysis-form" id="analysisForm">
+                <div class="upload-card" id="uploadCard">
+                    <label for="imageUpload" class="upload-area" id="uploadArea">
+                        <span class="upload-icon">OCR</span>
+                        <span class="upload-title">Upload Screenshot</span>
+                        <span class="upload-description">Add a WhatsApp, SMS, email, or suspicious message image to extract text automatically.</span>
+                        <span class="upload-action">Choose image or drag it here</span>
+                    </label>
+                    <input
+                        type="file"
+                        id="imageUpload"
+                        class="image-upload-input"
+                        accept="image/png, image/jpeg, image/jpg, image/webp, image/bmp"
+                    >
+                    <div class="image-preview" id="imagePreview" hidden></div>
+                    <div class="ocr-loading" id="ocrLoading" hidden>
+                        <div class="ocr-loader"></div>
+                        <p id="ocrStatus">Extracting text from screenshot...</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="messageInput" class="input-label">Paste Message Here:</label>
+                    <textarea
+                        id="messageInput"
+                        class="message-textarea"
+                        placeholder="Paste the suspicious message you want to analyze... (e.g., WhatsApp messages, SMS, or email content)"
+                        rows="6"
+                    ></textarea>
+                    <span class="character-count" id="charCount">0 / 5000</span>
+                </div>
+
+                <button type="submit" class="analyze-btn" id="analyzeBtn">
+                    <span class="btn-text">Analyze Message</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading Spinner Section -->
+        <section class="loading-section" id="loadingSection" hidden>
+            <div class="spinner-container">
+                <div class="spinner" id="spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                </div>
+                <p class="loading-text">Analyzing message with AI intelligence...</p>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" hidden>
+            <div class="results-header">
+                <h2>Analysis Results</h2>
+                <button type="button" class="reset-btn" id="resetBtn">Analyze Another</button>
+            </div>
+
+            <!-- Risk Level Card -->
+            <article class="result-card risk-card" id="riskCard">
+                <div class="card-header">
+                    <h3 class="card-title">Risk Level</h3>
+                    <span class="risk-badge" id="riskBadge"></span>
+                </div>
+                <div class="card-content">
+                    <div class="risk-meter">
+                        <div class="risk-bar" id="riskBar"></div>
+                    </div>
+                    <p class="risk-description" id="riskDescription"></p>
+                </div>
+            </article>
+
+            <!-- Scam Probability Card -->
+            <article class="result-card scam-card" id="scamCard">
+                <div class="card-header">
+                    <h3 class="card-title">Scam Probability</h3>
+                </div>
+                <div class="card-content">
+                    <div class="probability-display">
+                        <div class="percentage" id="scamPercentage">0%</div>
+                        <div class="probability-scale" id="probabilityScale"></div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Scam Type Card -->
+            <article class="result-card type-card" id="typeCard">
+                <div class="card-header">
+                    <h3 class="card-title">Scam Type</h3>
+                </div>
+                <div class="card-content">
+                    <p class="scam-type" id="scamType">Unknown / General Suspicious Activity</p>
+                </div>
+            </article>
+
+            <!-- Red Flags Card -->
+            <article class="result-card flags-card" id="flagsCard">
+                <div class="card-header">
+                    <h3 class="card-title">Red Flags Detected</h3>
+                    <span class="flag-count" id="flagCount">0</span>
+                </div>
+                <div class="card-content">
+                    <ul class="red-flags-list" id="redFlagsList">
+                        <li class="flag-placeholder">Analysis in progress...</li>
+                    </ul>
+                </div>
+            </article>
+
+            <!-- Explanation Card -->
+            <article class="result-card explanation-card" id="explanationCard">
+                <div class="card-header">
+                    <h3 class="card-title">Detailed Explanation</h3>
+                </div>
+                <div class="card-content">
+                    <p class="explanation-text" id="explanationText"></p>
+                </div>
+            </article>
+
+            <!-- Safety Advice Card -->
+            <article class="result-card advice-card" id="adviceCard">
+                <div class="card-header">
+                    <h3 class="card-title">Safety Recommendations</h3>
+                </div>
+                <div class="card-content">
+                    <ol class="advice-list" id="adviceList">
+                        <li class="advice-placeholder">Loading recommendations...</li>
+                    </ol>
+                </div>
+            </article>
+        </section>
+
+        <!-- Empty State -->
+        <section class="empty-state" id="emptyState">
+            <div class="empty-state-content">
+                <p class="empty-state-icon">🛡️</p>
+                <h3>Ready to Analyze</h3>
+                <p>Paste a suspicious message above to get started with AI-powered scam detection</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">LieLens © 2026 | Powered by Advanced AI Analysis</p>
+            <p class="footer-disclaimer">For informational purposes. Always verify with official sources.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
